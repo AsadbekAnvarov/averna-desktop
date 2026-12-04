@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #04070d;
-      --surface: #0a111a;
-      --surface-2: #0f1924;
+      --surface: #081019;
+      --surface-2: #0d1722;
       --border: rgba(255, 255, 255, 0.08);
       --text: #eef4f8;
       --muted: #8a9bb0;
@@ -25,6 +25,24 @@
       margin: 0;
       padding: 0;
       user-select: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.26);
     }
 
     html, body {
@@ -47,7 +65,7 @@
       padding: 0 8px 0 12px;
       -webkit-app-region: drag;
       position: relative;
-      z-index: 20;
+      z-index: 30;
     }
 
     body.exam-active .titlebar {
@@ -91,7 +109,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-right: 8px;
+      margin-right: 6px;
       -webkit-app-region: drag;
     }
 
@@ -108,17 +126,6 @@
       color: #fff;
     }
 
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--emerald);
-      background: var(--emerald-dim);
-      padding: 2px 6px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-
     .icon-btn {
       width: 28px;
       height: 28px;
@@ -130,7 +137,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      transition: background 0.15s, color 0.15s;
     }
 
     .icon-btn:hover:not(:disabled) {
@@ -143,6 +150,13 @@
       cursor: default;
     }
 
+    .center-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .center-pill {
       display: flex;
       align-items: center;
@@ -153,7 +167,7 @@
       border: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
-      max-width: 38vw;
+      max-width: 30vw;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -168,8 +182,45 @@
       flex-shrink: 0;
     }
 
-    .exam-status-pill {
+    .update-pill {
       display: none;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-app-region: no-drag;
+    }
+
+    .update-pill.visible {
+      display: inline-flex;
+    }
+
+    .update-pill:hover {
+      background: rgba(16, 185, 129, 0.28);
+      color: #fff;
+    }
+
+    /* Exam Header Pills */
+    .exam-bar-group {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+
+    body.exam-active .exam-bar-group {
+      display: flex;
+    }
+
+    .exam-status-pill {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 3px 12px;
@@ -179,15 +230,66 @@
       color: var(--gold);
       font-size: 12px;
       font-weight: 600;
-      -webkit-app-region: no-drag;
+      font-variant-numeric: tabular-nums;
     }
 
-    body.exam-active .exam-status-pill {
-      display: flex;
+    .exam-status-pill.warning {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fde68a;
+    }
+
+    .exam-status-pill.critical {
+      background: var(--danger-dim);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fca5a5;
+    }
+
+    .integrity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .integrity-pill.flagged {
+      background: var(--danger-dim);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
     }
 
     body.exam-active .normal-only {
       display: none !important;
+    }
+
+    .tools-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tools-btn:hover,
+    .tools-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #fff;
     }
 
     .zoom-box {
@@ -273,7 +375,7 @@
     .win-controls {
       display: flex;
       align-items: center;
-      margin-left: 6px;
+      margin-left: 4px;
       gap: 2px;
     }
 
@@ -301,7 +403,257 @@
       color: #fff;
     }
 
-    /* Native Overlay Area (Modal / Offline) */
+    /* Right Side-by-Side Study Panel Drawer (344px) */
+    .study-drawer {
+      position: fixed;
+      top: 42px;
+      right: 0;
+      width: 344px;
+      height: calc(100% - 42px);
+      background: #060c13;
+      border-left: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 14px;
+      gap: 14px;
+      z-index: 15;
+    }
+
+    body.drawer-open:not(.exam-active):not(.overlay-active) .study-drawer {
+      display: flex;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .panel-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .jump-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #d6e2ee;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+
+    .jump-btn:hover {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #fff;
+    }
+
+    /* Pomodoro */
+    .pomo-presets {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .pomo-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .pomo-time {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .pomo-phase {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: #6ee7b7;
+    }
+
+    .pomo-phase.break {
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .pomo-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pomo-actions .btn {
+      flex: 1;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    /* Ambient Sound */
+    .sound-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .vol-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    /* Notes */
+    .notes-area {
+      width: 100%;
+      min-height: 120px;
+      max-height: 220px;
+      resize: vertical;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #040910;
+      color: #e2e8f0;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      font-family: inherit;
+      outline: none;
+      user-select: text;
+    }
+
+    .notes-area:focus {
+      border-color: var(--emerald);
+    }
+
+    .notes-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mini-link {
+      background: transparent;
+      border: none;
+      color: #6ee7b7;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    .mini-link.danger {
+      color: #fca5a5;
+    }
+
+    .mini-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Settings toggles inside drawer */
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .pref-row input {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .version-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Center Native Modal Stage */
     .stage {
       width: 100%;
       height: calc(100% - 42px);
@@ -318,13 +670,15 @@
 
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 470px;
       background: var(--surface);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 26px;
+      padding: 24px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
       display: none;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
     }
 
     .card.visible {
@@ -335,19 +689,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--gold-dim);
       color: var(--gold);
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
     }
 
@@ -366,27 +720,7 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
-      margin-bottom: 18px;
-    }
-
-    .rules-list {
-      list-style: none;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 12.5px;
-      color: #c8d5e3;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .rules-list li::before {
-      content: "✓ ";
-      color: var(--emerald);
-      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .field {
@@ -404,7 +738,7 @@
     .field input[type="password"],
     .field input[type="text"] {
       width: 100%;
-      height: 42px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: #050a10;
@@ -421,6 +755,13 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
 
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
     .hint {
       font-size: 11.5px;
       color: var(--muted);
@@ -431,9 +772,9 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #d6e2ee;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       cursor: pointer;
     }
 
@@ -441,6 +782,37 @@
       accent-color: var(--emerald);
       width: 15px;
       height: 15px;
+    }
+
+    .summary-strip {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-chip {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .summary-chip strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .summary-chip.danger strong {
+      color: #fca5a5;
+    }
+
+    .summary-chip.ok strong {
+      color: #6ee7b7;
     }
 
     .error-msg {
@@ -462,12 +834,12 @@
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .btn {
-      height: 38px;
-      padding: 0 16px;
+      height: 36px;
+      padding: 0 15px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -504,11 +876,11 @@
 
     .toast {
       position: fixed;
-      top: 46px;
+      top: 48px;
       left: 50%;
       transform: translateX(-50%);
       background: #111b27;
-      border: 1px solid rgba(250, 204, 21, 0.4);
+      border: 1px solid rgba(250, 204, 21, 0.45);
       color: var(--gold);
       padding: 7px 16px;
       border-radius: 999px;
@@ -517,7 +889,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
-      z-index: 50;
+      z-index: 60;
     }
 
     .toast.visible {
@@ -531,7 +903,6 @@
       <div class="brand">
         <img src="../assets/logo-small.png" alt="Averna" />
         <span class="brand-name">Averna</span>
-        <span class="brand-tag normal-only">Desktop</span>
       </div>
 
       <button class="icon-btn normal-only" id="btn-back" title="Назад">
@@ -548,17 +919,32 @@
       </button>
     </div>
 
-    <div class="center-pill normal-only" id="page-title-pill">
-      <span class="dot-online"></span>
-      <span id="page-title-text">averna.uz — IELTS Learning Centre</span>
+    <div class="center-wrap normal-only">
+      <div class="center-pill" id="page-title-pill">
+        <span class="dot-online"></span>
+        <span id="page-title-text">averna.uz — IELTS Learning Centre</span>
+      </div>
+      <button class="update-pill" id="btn-update-pill" title="Открыть страницу обновления">
+        ⬇ <span id="update-pill-text">Обновление</span>
+      </button>
     </div>
 
-    <div class="exam-status-pill" id="exam-pill">
-      <span>🔒 EXAM MODE</span>
-      <span id="exam-timer">00:00:00</span>
+    <div class="exam-bar-group">
+      <div class="exam-status-pill" id="exam-pill">
+        <span>🔒 EXAM MODE</span>
+        <span id="exam-timer">00:00:00</span>
+      </div>
+      <div class="integrity-pill" id="integrity-pill" title="Контроль переключения окон">
+        🛡️ Фокус: OK
+      </div>
     </div>
 
     <div class="group">
+      <button class="tools-btn normal-only" id="btn-study-drawer" title="Панель учёбы: разделы, Pomodoro, звуки и заметки (Ctrl+Shift+N)">
+        <span id="tools-btn-icon">✨</span>
+        <span id="tools-btn-label">Панель</span>
+      </button>
+
       <div class="zoom-box" title="Масштаб текста (Ctrl + / -)">
         <button class="zoom-btn" id="btn-zoom-out">−</button>
         <span class="zoom-label" id="zoom-label" title="Сбросить масштаб (Ctrl+0)">100%</span>
@@ -593,34 +979,138 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Right Side-by-Side Study Panel Drawer -->
+  <aside class="study-drawer" id="study-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">✨ Панель ученика</div>
+      <button class="icon-btn" id="btn-drawer-close" title="Свернуть панель">✕</button>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-label"><span>⚡ Быстрый переход</span></div>
+      <div class="jump-grid">
+        <button class="jump-btn" data-goto="/dashboard">🏠 Today</button>
+        <button class="jump-btn" data-goto="/learning/reading">📖 Reading</button>
+        <button class="jump-btn" data-goto="/learning/listening">🎧 Listening</button>
+        <button class="jump-btn" data-goto="/learning/writing">✍️ Writing</button>
+        <button class="jump-btn" data-goto="/learning/speaking">🎤 Speaking</button>
+        <button class="jump-btn" data-goto="/learning/mock-exam">📝 Mock Exam</button>
+        <button class="jump-btn" data-goto="/coach">🤖 AI Coach</button>
+        <button class="jump-btn" data-goto="/progress">📊 Progress</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-label">
+        <span>🍅 Focus Timer (Pomodoro)</span>
+        <span class="pomo-phase" id="pomo-phase">Фокус</span>
+      </div>
+      <div class="pomo-presets">
+        <button class="chip-btn active" data-pomo="25,5">25 / 5</button>
+        <button class="chip-btn" data-pomo="50,10">50 / 10</button>
+        <button class="chip-btn" data-pomo="15,3">15 / 3</button>
+      </div>
+      <div class="pomo-display">
+        <div class="pomo-time" id="pomo-time">25:00</div>
+      </div>
+      <div class="pomo-actions">
+        <button class="btn primary" id="btn-pomo-toggle">Старт</button>
+        <button class="btn" id="btn-pomo-reset">Сброс</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-label"><span>🌧 Фоновый звук для учёбы</span></div>
+      <div class="sound-grid">
+        <button class="chip-btn active" data-sound="off">Выкл</button>
+        <button class="chip-btn" data-sound="rain">🌧 Дождь</button>
+        <button class="chip-btn" data-sound="brown">🌊 Глубокий</button>
+        <button class="chip-btn" data-sound="library">📚 Тишина+</button>
+      </div>
+      <div class="vol-row">
+        <span>Громкость</span>
+        <input type="range" id="sound-volume" min="5" max="100" value="35" />
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-label">
+        <span>📝 Заметки и словарь</span>
+        <span id="notes-status">Сохранено</span>
+      </div>
+      <textarea
+        class="notes-area"
+        id="notes-area"
+        placeholder="Выписывай сюда новые IELTS-слова, коллокации и идеи для эссе — всё сохраняется автоматически..."
+      ></textarea>
+      <div class="notes-footer">
+        <span id="notes-words">0 слов</span>
+        <div>
+          <button class="mini-link" id="btn-notes-copy">Копировать</button>
+          <button class="mini-link danger" id="btn-notes-clear">Очистить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <div class="panel-label"><span>⚙️ Настройки приложения</span></div>
+      <label class="pref-row">
+        <span>Напоминать о Speaking Club (18:50)</span>
+        <input type="checkbox" id="pref-speaking-reminder" checked />
+      </label>
+      <label class="pref-row">
+        <span>Сворачивать в трей при закрытии</span>
+        <input type="checkbox" id="pref-minimize-tray" />
+      </label>
+      <div class="version-row">
+        <span id="app-version-label">Averna Desktop v1.1.0</span>
+        <button class="mini-link" id="btn-check-updates">Проверить обновления</button>
+      </div>
+    </div>
+  </aside>
+
   <main class="stage">
     <!-- Setup Exam Mode Modal -->
     <section class="card" id="modal-exam-setup">
       <div class="card-header">
         <div class="card-icon">🔒</div>
         <div>
-          <h2>Включить Exam Mode</h2>
+          <h2>Включить Exam Mode Pro</h2>
         </div>
       </div>
       <p class="subtitle">
-        Экзаменационный режим превращает Averna в защищённую станцию для сдачи Mock IELTS — как в официальном центре.
+        Защищённый экзаменационный режим для сдачи Mock IELTS: полный экран, анти-чит контроль фокуса, защита от скриншотов и запрет сна экрана.
       </p>
-      <ul class="rules-list">
-        <li>Полный экран (Kiosk) без панели задач и лишних вкладок</li>
-        <li>Блокировка внешних сайтов, всплывающих окон и DevTools</li>
-        <li>Защита от случайного F5 / закрытия теста</li>
-        <li>Работают 4-цветный маркер, зум и микрофон для Speaking</li>
-      </ul>
+
+      <div class="field">
+        <label>Таймер экзамена</label>
+        <div class="timer-grid">
+          <button type="button" class="chip-btn active" data-exam-timer="0">⏱ Секундомер</button>
+          <button type="button" class="chip-btn" data-exam-timer="30">🎧 Listening (30 мин)</button>
+          <button type="button" class="chip-btn" data-exam-timer="60">📖 Reading/Writing (60 мин)</button>
+          <button type="button" class="chip-btn" data-exam-timer="165">🎓 Full Mock (2ч 45м)</button>
+        </div>
+      </div>
 
       <div class="field">
         <label for="setup-pin">PIN-код преподавателя (необязательно)</label>
         <input id="setup-pin" type="password" inputmode="numeric" maxlength="8" placeholder="Например: 2026" />
-        <div class="hint">Если оставить пустым — выход из Exam Mode в один клик (Ctrl+Shift+E).</div>
+        <div class="hint">Если оставить пустым — выход из Exam Mode в один клик.</div>
       </div>
 
       <label class="check-row">
+        <input type="checkbox" id="setup-protect" checked />
+        <span>Блокировать скриншоты и запись экрана</span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="setup-clipboard" checked />
+        <span>Очистить буфер обмена перед стартом</span>
+      </label>
+
+      <label class="check-row">
         <input type="checkbox" id="setup-strict" checked />
-        <span>Блокировать закрытие окна (Alt+F4) до разблокировки</span>
+        <span>Блокировать закрытие окна (Alt+F4 / ⌘Q) до разблокировки</span>
       </label>
 
       <label class="check-row">
@@ -643,11 +1133,23 @@
         </div>
       </div>
       <p class="subtitle">
-        Введите PIN-код преподавателя, чтобы завершить экзаменационный режим и вернуть обычное окно.
+        Отчёт сессии для преподавателя и ввод PIN-кода для разблокировки окна.
       </p>
+
+      <div class="summary-strip">
+        <div class="summary-chip">
+          <span>Прошло времени</span>
+          <strong id="unlock-elapsed">00:00:00</strong>
+        </div>
+        <div class="summary-chip ok" id="unlock-focus-chip">
+          <span>Потеря фокуса</span>
+          <strong id="unlock-focus-count">0 раз</strong>
+        </div>
+      </div>
+
       <div class="error-msg" id="unlock-error"></div>
       <div class="field">
-        <label for="unlock-pin">PIN-код</label>
+        <label for="unlock-pin">PIN-код преподавателя</label>
         <input id="unlock-pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
       </div>
       <div class="actions">
@@ -683,6 +1185,10 @@
     const btnZoomOut = document.getElementById('btn-zoom-out');
     const btnZoomIn = document.getElementById('btn-zoom-in');
     const zoomLabel = document.getElementById('zoom-label');
+    const btnStudyDrawer = document.getElementById('btn-study-drawer');
+    const toolsBtnIcon = document.getElementById('tools-btn-icon');
+    const toolsBtnLabel = document.getElementById('tools-btn-label');
+    const btnDrawerClose = document.getElementById('btn-drawer-close');
     const btnExamOpen = document.getElementById('btn-exam-open');
     const btnExamUnlock = document.getElementById('btn-exam-unlock');
     const btnMin = document.getElementById('btn-min');
@@ -690,8 +1196,12 @@
     const btnClose = document.getElementById('btn-close');
 
     const titleText = document.getElementById('page-title-text');
+    const btnUpdatePill = document.getElementById('btn-update-pill');
+    const updatePillText = document.getElementById('update-pill-text');
     const loadingLine = document.getElementById('loading-line');
+    const examPillEl = document.getElementById('exam-pill');
     const examTimerEl = document.getElementById('exam-timer');
+    const integrityPillEl = document.getElementById('integrity-pill');
     const toastEl = document.getElementById('toast');
 
     const modalSetup = document.getElementById('modal-exam-setup');
@@ -699,17 +1209,298 @@
     const modalOffline = document.getElementById('modal-offline');
 
     const setupPinInput = document.getElementById('setup-pin');
+    const setupProtectInput = document.getElementById('setup-protect');
+    const setupClipboardInput = document.getElementById('setup-clipboard');
     const setupStrictInput = document.getElementById('setup-strict');
     const setupOpenMockInput = document.getElementById('setup-open-mock');
     const unlockPinInput = document.getElementById('unlock-pin');
     const unlockErrorEl = document.getElementById('unlock-error');
+    const unlockElapsedEl = document.getElementById('unlock-elapsed');
+    const unlockFocusChip = document.getElementById('unlock-focus-chip');
+    const unlockFocusCountEl = document.getElementById('unlock-focus-count');
     const offlineDescEl = document.getElementById('offline-desc');
+
+    const notesArea = document.getElementById('notes-area');
+    const notesWordsEl = document.getElementById('notes-words');
+    const notesStatusEl = document.getElementById('notes-status');
+    const prefSpeakingReminder = document.getElementById('pref-speaking-reminder');
+    const prefMinimizeTray = document.getElementById('pref-minimize-tray');
+    const appVersionLabel = document.getElementById('app-version-label');
 
     let examMode = false;
     let examHasPin = false;
     let examStartedAt = null;
+    let examDurationMin = 0;
+    let examFocusLosses = 0;
+    let examFinishedNotified = false;
+    let selectedExamTimerMin = 0;
+    let drawerOpen = false;
+    let currentUpdateUrl = '';
     let toastTimer = null;
 
+    // Gentle chime via Web Audio API
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.7);
+      } catch {
+        // Ignore audio errors
+      }
+    }
+
+    // === Ambient Sound Generator (Web Audio API, 0 KB assets) ===
+    let audioCtx = null;
+    let ambientSource = null;
+    let ambientGain = null;
+    let currentSound = 'off';
+
+    function stopAmbientSound() {
+      if (ambientSource) {
+        try { ambientSource.stop(); } catch {}
+        ambientSource.disconnect();
+        ambientSource = null;
+      }
+      currentSound = 'off';
+      document.querySelectorAll('[data-sound]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.sound === 'off');
+      });
+      refreshToolsButtonLabel();
+    }
+
+    function startAmbientSound(mode) {
+      if (mode === 'off') {
+        stopAmbientSound();
+        return;
+      }
+      stopAmbientSound();
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const bufferSize = audioCtx.sampleRate * 4;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+
+        if (mode === 'brown') {
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = output[i];
+            output[i] *= 2.8;
+          }
+        } else {
+          // Pink-ish smooth noise
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+            b6 = white * 0.115926;
+          }
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        if (mode === 'rain') {
+          filter.type = 'bandpass';
+          filter.frequency.value = 950;
+          filter.Q.value = 0.55;
+        } else if (mode === 'brown') {
+          filter.type = 'lowpass';
+          filter.frequency.value = 320;
+        } else {
+          filter.type = 'lowpass';
+          filter.frequency.value = 520;
+        }
+
+        const gain = audioCtx.createGain();
+        const vol = (Number(document.getElementById('sound-volume').value) || 35) / 100;
+        gain.gain.value = vol * (mode === 'library' ? 0.12 : 0.24);
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        source.start();
+
+        ambientSource = source;
+        ambientGain = gain;
+        currentSound = mode;
+
+        document.querySelectorAll('[data-sound]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.sound === mode);
+        });
+        refreshToolsButtonLabel();
+      } catch {
+        showToast('Не удалось запустить звук');
+      }
+    }
+
+    document.querySelectorAll('[data-sound]').forEach((btn) => {
+      btn.addEventListener('click', () => startAmbientSound(btn.dataset.sound));
+    });
+
+    document.getElementById('sound-volume').addEventListener('input', (e) => {
+      if (ambientGain) {
+        const vol = Number(e.target.value) / 100;
+        ambientGain.gain.value = vol * (currentSound === 'library' ? 0.12 : 0.24);
+      }
+    });
+
+    // === Pomodoro Timer ===
+    let pomoWorkMin = 25;
+    let pomoBreakMin = 5;
+    let pomoPhase = 'focus'; // 'focus' | 'break'
+    let pomoRemainingSec = 25 * 60;
+    let pomoRunning = false;
+
+    const pomoTimeEl = document.getElementById('pomo-time');
+    const pomoPhaseEl = document.getElementById('pomo-phase');
+    const btnPomoToggle = document.getElementById('btn-pomo-toggle');
+
+    function formatMinSec(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderPomodoro() {
+      pomoTimeEl.textContent = formatMinSec(pomoRemainingSec);
+      pomoPhaseEl.textContent = pomoPhase === 'focus' ? 'Фокус' : 'Перерыв';
+      pomoPhaseEl.classList.toggle('break', pomoPhase === 'break');
+      btnPomoToggle.textContent = pomoRunning ? 'Пауза' : 'Старт';
+      refreshToolsButtonLabel();
+    }
+
+    function refreshToolsButtonLabel() {
+      if (pomoRunning) {
+        toolsBtnIcon.textContent = pomoPhase === 'focus' ? '🍅' : '☕';
+        toolsBtnLabel.textContent = formatMinSec(pomoRemainingSec);
+      } else if (currentSound !== 'off') {
+        toolsBtnIcon.textContent = '🌧';
+        toolsBtnLabel.textContent = 'Панель';
+      } else {
+        toolsBtnIcon.textContent = '✨';
+        toolsBtnLabel.textContent = 'Панель';
+      }
+    }
+
+    document.querySelectorAll('[data-pomo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [w, b] = btn.dataset.pomo.split(',').map(Number);
+        pomoWorkMin = w;
+        pomoBreakMin = b;
+        pomoRunning = false;
+        pomoPhase = 'focus';
+        pomoRemainingSec = w * 60;
+        document.querySelectorAll('[data-pomo]').forEach((x) => x.classList.remove('active'));
+        btn.classList.add('active');
+        renderPomodoro();
+      });
+    });
+
+    btnPomoToggle.addEventListener('click', () => {
+      pomoRunning = !pomoRunning;
+      renderPomodoro();
+    });
+
+    document.getElementById('btn-pomo-reset').addEventListener('click', () => {
+      pomoRunning = false;
+      pomoPhase = 'focus';
+      pomoRemainingSec = pomoWorkMin * 60;
+      renderPomodoro();
+    });
+
+    // === Notes Auto-Save ===
+    let notesSaveTimer = null;
+    function updateNotesCount() {
+      const text = notesArea.value.trim();
+      const count = text ? text.split(/\s+/).length : 0;
+      notesWordsEl.textContent = `${count} слов`;
+    }
+
+    api.loadNotes().then((savedText) => {
+      notesArea.value = savedText || '';
+      updateNotesCount();
+    });
+
+    notesArea.addEventListener('input', () => {
+      updateNotesCount();
+      notesStatusEl.textContent = 'Сохранение...';
+      clearTimeout(notesSaveTimer);
+      notesSaveTimer = setTimeout(async () => {
+        await api.saveNotes(notesArea.value);
+        notesStatusEl.textContent = 'Сохранено';
+      }, 400);
+    });
+
+    document.getElementById('btn-notes-copy').addEventListener('click', async () => {
+      if (!notesArea.value) return;
+      try {
+        await navigator.clipboard.writeText(notesArea.value);
+        showToast('Заметки скопированы');
+      } catch {
+        notesArea.select();
+        document.execCommand('copy');
+        showToast('Заметки скопированы');
+      }
+    });
+
+    document.getElementById('btn-notes-clear').addEventListener('click', async () => {
+      notesArea.value = '';
+      updateNotesCount();
+      await api.saveNotes('');
+      notesStatusEl.textContent = 'Очищено';
+    });
+
+    // === Quick Jump ===
+    document.querySelectorAll('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        api.goto(btn.dataset.goto);
+      });
+    });
+
+    // === Preferences & Updates ===
+    prefSpeakingReminder.addEventListener('change', () => {
+      api.updatePrefs({ speakingReminder: prefSpeakingReminder.checked });
+      showToast(prefSpeakingReminder.checked ? 'Напоминание в 18:50 включено' : 'Напоминание выключено');
+    });
+
+    prefMinimizeTray.addEventListener('change', () => {
+      api.updatePrefs({ minimizeToTray: prefMinimizeTray.checked });
+    });
+
+    document.getElementById('btn-check-updates').addEventListener('click', async () => {
+      showToast('Проверяем обновления...');
+      const res = await api.checkUpdates(true);
+      if (res && res.message) showToast(res.message);
+    });
+
+    btnUpdatePill.addEventListener('click', () => {
+      api.openReleaseUrl(currentUpdateUrl);
+    });
+
+    // === Modals & Exam Timer ===
     function hideAllModals() {
       modalSetup.classList.remove('visible');
       modalUnlock.classList.remove('visible');
@@ -719,12 +1510,14 @@
 
     function openModal(modalEl) {
       hideAllModals();
+      document.body.classList.add('overlay-active');
       api.setOverlay(true);
       modalEl.classList.add('visible');
     }
 
     function closeModals() {
       hideAllModals();
+      document.body.classList.remove('overlay-active');
       api.setOverlay(false);
     }
 
@@ -732,10 +1525,10 @@
       toastEl.textContent = msg;
       toastEl.classList.add('visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+      toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2500);
     }
 
-    function formatElapsed(ms) {
+    function formatHMS(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
       const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
@@ -743,13 +1536,68 @@
       return `${h}:${m}:${s}`;
     }
 
+    function updateUnlockSummary() {
+      if (examStartedAt) {
+        unlockElapsedEl.textContent = formatHMS(Date.now() - examStartedAt);
+      }
+      unlockFocusCountEl.textContent = `${examFocusLosses} раз`;
+      unlockFocusChip.classList.toggle('danger', examFocusLosses > 0);
+      unlockFocusChip.classList.toggle('ok', examFocusLosses === 0);
+    }
+
+    // Master 1-second tick (Exam timer + Pomodoro timer)
     setInterval(() => {
       if (examMode && examStartedAt) {
-        examTimerEl.textContent = formatElapsed(Date.now() - examStartedAt);
+        const elapsedMs = Date.now() - examStartedAt;
+        if (examDurationMin > 0) {
+          const totalMs = examDurationMin * 60 * 1000;
+          const remainingMs = Math.max(0, totalMs - elapsedMs);
+          examTimerEl.textContent = formatHMS(remainingMs);
+          examPillEl.classList.toggle('warning', remainingMs <= 5 * 60 * 1000 && remainingMs > 60 * 1000);
+          examPillEl.classList.toggle('critical', remainingMs <= 60 * 1000);
+          if (remainingMs === 0 && !examFinishedNotified) {
+            examFinishedNotified = true;
+            playChime();
+            showToast('⏰ Время экзамена вышло!');
+          }
+        } else {
+          examTimerEl.textContent = formatHMS(elapsedMs);
+          examPillEl.classList.remove('warning', 'critical');
+        }
+        if (modalUnlock.classList.contains('visible')) {
+          updateUnlockSummary();
+        }
+      }
+
+      if (pomoRunning && !examMode) {
+        pomoRemainingSec -= 1;
+        if (pomoRemainingSec <= 0) {
+          playChime();
+          if (pomoPhase === 'focus') {
+            api.showNotification('🍅 Фокус-сессия завершена!', `Отличная работа! Сделай перерыв ${pomoBreakMin} мин.`);
+            pomoPhase = 'break';
+            pomoRemainingSec = pomoBreakMin * 60;
+          } else {
+            api.showNotification('⚡ Перерыв окончен!', `Готов к новой фокус-сессии (${pomoWorkMin} мин)?`);
+            pomoPhase = 'focus';
+            pomoRemainingSec = pomoWorkMin * 60;
+            pomoRunning = false;
+          }
+        }
+        renderPomodoro();
       }
     }, 1000);
 
-    // Button listeners
+    // Exam timer preset buttons
+    document.querySelectorAll('[data-exam-timer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedExamTimerMin = Number(btn.dataset.examTimer) || 0;
+        document.querySelectorAll('[data-exam-timer]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Topbar listeners
     btnBack.addEventListener('click', () => api.back());
     btnForward.addEventListener('click', () => api.forward());
     btnReload.addEventListener('click', () => api.reload());
@@ -760,6 +1608,9 @@
     btnMin.addEventListener('click', () => api.minimize());
     btnMax.addEventListener('click', () => api.toggleMaximize());
     btnClose.addEventListener('click', () => api.close());
+
+    btnStudyDrawer.addEventListener('click', () => api.setDrawer(!drawerOpen));
+    btnDrawerClose.addEventListener('click', () => api.setDrawer(false));
 
     btnExamOpen.addEventListener('click', () => {
       setupPinInput.value = '';
@@ -772,6 +1623,7 @@
         await api.exitExamMode('');
       } else {
         unlockPinInput.value = '';
+        updateUnlockSummary();
         openModal(modalUnlock);
         setTimeout(() => unlockPinInput.focus(), 50);
       }
@@ -779,12 +1631,20 @@
 
     document.getElementById('btn-setup-cancel').addEventListener('click', closeModals);
     document.getElementById('btn-setup-start').addEventListener('click', async () => {
+      stopAmbientSound();
+      pomoRunning = false;
+      renderPomodoro();
+      examFinishedNotified = false;
       await api.enterExamMode({
         pin: setupPinInput.value,
         strictClose: setupStrictInput.checked,
+        protectScreen: setupProtectInput.checked,
+        clearClipboard: setupClipboardInput.checked,
+        durationMin: selectedExamTimerMin,
         openMockExams: setupOpenMockInput.checked,
       });
       hideAllModals();
+      document.body.classList.remove('overlay-active');
     });
 
     setupPinInput.addEventListener('keydown', (e) => {
@@ -797,6 +1657,7 @@
       const res = await api.exitExamMode(unlockPinInput.value);
       if (res && res.ok) {
         hideAllModals();
+        document.body.classList.remove('overlay-active');
       } else {
         unlockErrorEl.textContent = (res && res.error) || 'Неверный PIN-код';
         unlockErrorEl.classList.add('visible');
@@ -811,36 +1672,73 @@
 
     document.getElementById('btn-offline-retry').addEventListener('click', () => {
       hideAllModals();
+      document.body.classList.remove('overlay-active');
       api.retry();
     });
 
-    // Main process event hooks
     function applyPlatformUi(isMac) {
       document.body.classList.toggle('is-mac', Boolean(isMac));
-      const shortcutText = isMac ? '⌘⇧E' : 'Ctrl+Shift+E';
-      btnExamOpen.title = `Включить экзаменационный режим (${shortcutText})`;
-      btnExamUnlock.title = `Выйти из Exam Mode (${shortcutText})`;
-      btnExamUnlock.innerHTML = `<span>🔓</span><span>Выйти (${shortcutText})</span>`;
+      const shortcutExam = isMac ? '⌘⇧E' : 'Ctrl+Shift+E';
+      const shortcutDrawer = isMac ? '⌘⇧N' : 'Ctrl+Shift+N';
+      btnExamOpen.title = `Включить экзаменационный режим (${shortcutExam})`;
+      btnExamUnlock.title = `Выйти из Exam Mode (${shortcutExam})`;
+      btnExamUnlock.innerHTML = `<span>🔓</span><span>Выйти (${shortcutExam})</span>`;
+      btnStudyDrawer.title = `Панель ученика (${shortcutDrawer})`;
     }
 
-    api.getState().then((s) => {
-      if (s && typeof s.isMac === 'boolean') applyPlatformUi(s.isMac);
-    });
-
-    api.onNavState((state) => {
+    function applyState(state) {
+      if (!state) return;
       if (typeof state.isMac === 'boolean') applyPlatformUi(state.isMac);
+      if (state.appVersion) appVersionLabel.textContent = `Averna Desktop v${state.appVersion}`;
+
       examMode = Boolean(state.examMode);
       examHasPin = Boolean(state.examHasPin);
       examStartedAt = state.examStartedAt || null;
+      examDurationMin = Number(state.examDurationMin) || 0;
+      examFocusLosses = Number(state.examFocusLosses) || 0;
+      drawerOpen = Boolean(state.drawerOpen) && !examMode;
+
+      if (examMode) {
+        stopAmbientSound();
+        pomoRunning = false;
+      }
 
       document.body.classList.toggle('exam-active', examMode);
+      document.body.classList.toggle('drawer-open', drawerOpen);
+      btnStudyDrawer.classList.toggle('active', drawerOpen);
+
       btnBack.disabled = !state.canGoBack;
       btnForward.disabled = !state.canGoForward;
       zoomLabel.textContent = `${state.zoomPercent || 100}%`;
-      if (state.title) {
-        titleText.textContent = state.title;
+      if (state.title) titleText.textContent = state.title;
+
+      // Integrity badge
+      if (examFocusLosses > 0) {
+        integrityPillEl.textContent = `⚠️ Фокус: ${examFocusLosses}`;
+        integrityPillEl.classList.add('flagged');
+      } else {
+        integrityPillEl.textContent = '🛡️ Фокус: OK';
+        integrityPillEl.classList.remove('flagged');
       }
-    });
+
+      // Prefs
+      if (state.prefs) {
+        prefSpeakingReminder.checked = Boolean(state.prefs.speakingReminder);
+        prefMinimizeTray.checked = Boolean(state.prefs.minimizeToTray);
+      }
+
+      // Update badge
+      if (state.updateInfo && state.updateInfo.version) {
+        currentUpdateUrl = state.updateInfo.url || '';
+        updatePillText.textContent = `Доступна ${state.updateInfo.version}`;
+        btnUpdatePill.classList.add('visible');
+      } else {
+        btnUpdatePill.classList.remove('visible');
+      }
+    }
+
+    api.getState().then(applyState);
+    api.onNavState(applyState);
 
     api.onLoading((isLoading) => {
       loadingLine.classList.toggle('active', Boolean(isLoading));
@@ -850,10 +1748,8 @@
       if (data && data.offline) {
         offlineDescEl.textContent = `Не удалось загрузить averna.uz (${data.errorDescription || 'ошибка сети'}). Проверьте интернет и попробуйте снова.`;
         openModal(modalOffline);
-      } else {
-        if (modalOffline.classList.contains('visible')) {
-          closeModals();
-        }
+      } else if (modalOffline.classList.contains('visible')) {
+        closeModals();
       }
     });
 
@@ -867,6 +1763,7 @@
 
     api.onOpenExamUnlock(() => {
       unlockPinInput.value = '';
+      updateUnlockSummary();
       openModal(modalUnlock);
       setTimeout(() => unlockPinInput.focus(), 50);
     });

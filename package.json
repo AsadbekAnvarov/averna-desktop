@@ -1,6 +1,6 @@
 {
   "name": "averna-desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Averna IELTS Learning Centre Desktop App (Normal & Exam Mode)",
   "author": "Averna Learning Centre",
   "main": "src/main.js",
