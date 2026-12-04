@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Averna</title>
+  <style>
+    :root {
+      --bg: #04070d;
+      --surface: #0a111a;
+      --surface-2: #0f1924;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef4f8;
+      --muted: #8a9bb0;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --gold: #facc15;
+      --gold-dim: rgba(250, 204, 21, 0.14);
+      --danger: #ef4444;
+      --danger-dim: rgba(239, 68, 68, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    /* Top Titlebar */
+    .titlebar {
+      height: 42px;
+      background: #060b12;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 12px;
+      -webkit-app-region: drag;
+      position: relative;
+      z-index: 20;
+    }
+
+    body.exam-active .titlebar {
+      height: 36px;
+      background: #0c0a0d;
+      border-bottom-color: rgba(250, 204, 21, 0.28);
+    }
+
+    body.is-mac:not(.exam-active) .titlebar {
+      padding-left: 82px;
+    }
+
+    body.is-mac .win-controls {
+      display: none !important;
+    }
+
+    .loading-line {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      opacity: 0;
+      transition: width 0.35s ease, opacity 0.25s ease;
+    }
+
+    .loading-line.active {
+      width: 78%;
+      opacity: 1;
+    }
+
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      -webkit-app-region: no-drag;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 8px;
+      -webkit-app-region: drag;
+    }
+
+    .brand img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      padding: 2px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .center-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 38vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      -webkit-app-region: drag;
+    }
+
+    .dot-online {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .exam-status-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      -webkit-app-region: no-drag;
+    }
+
+    body.exam-active .exam-status-pill {
+      display: flex;
+    }
+
+    body.exam-active .normal-only {
+      display: none !important;
+    }
+
+    .zoom-box {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .zoom-btn {
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .zoom-label {
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 36px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .exam-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--emerald-dim);
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .exam-btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+      color: #fff;
+    }
+
+    .unlock-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unlock-btn:hover {
+      background: rgba(250, 204, 21, 0.24);
+      color: #fff;
+    }
+
+    body.exam-active .unlock-btn {
+      display: inline-flex;
+    }
+
+    .win-controls {
+      display: flex;
+      align-items: center;
+      margin-left: 6px;
+      gap: 2px;
+    }
+
+    .win-btn {
+      width: 34px;
+      height: 28px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .win-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .win-btn.close:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Native Overlay Area (Modal / Offline) */
+    .stage {
+      width: 100%;
+      height: calc(100% - 42px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.09), transparent 55%), var(--bg);
+    }
+
+    body.exam-active .stage {
+      height: calc(100% - 36px);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+
+    .card.visible {
+      display: block;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .card-icon.emerald {
+      background: var(--emerald-dim);
+      color: var(--emerald);
+    }
+
+    .card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card p.subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .rules-list {
+      list-style: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: #c8d5e3;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rules-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field input[type="password"],
+    .field input[type="text"] {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #050a10;
+      color: #fff;
+      padding: 0 14px;
+      font-size: 15px;
+      letter-spacing: 2px;
+      outline: none;
+      user-select: text;
+    }
+
+    .field input:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: #d6e2ee;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      accent-color: var(--emerald);
+      width: 15px;
+      height: 15px;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: var(--danger-dim);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #03130c;
+    }
+
+    .btn.primary:hover {
+      background: #14cf90;
+    }
+
+    .btn.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #141002;
+    }
+
+    .btn.gold:hover {
+      background: #fde047;
+    }
+
+    .toast {
+      position: fixed;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111b27;
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: var(--gold);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 50;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="titlebar">
+    <div class="group">
+      <div class="brand">
+        <img src="../assets/logo-small.png" alt="Averna" />
+        <span class="brand-name">Averna</span>
+        <span class="brand-tag normal-only">Desktop</span>
+      </div>
+
+      <button class="icon-btn normal-only" id="btn-back" title="Назад">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="icon-btn normal-only" id="btn-forward" title="Вперёд">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <button class="icon-btn normal-only" id="btn-reload" title="Обновить">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+      <button class="icon-btn normal-only" id="btn-home" title="На главную">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+    </div>
+
+    <div class="center-pill normal-only" id="page-title-pill">
+      <span class="dot-online"></span>
+      <span id="page-title-text">averna.uz — IELTS Learning Centre</span>
+    </div>
+
+    <div class="exam-status-pill" id="exam-pill">
+      <span>🔒 EXAM MODE</span>
+      <span id="exam-timer">00:00:00</span>
+    </div>
+
+    <div class="group">
+      <div class="zoom-box" title="Масштаб текста (Ctrl + / -)">
+        <button class="zoom-btn" id="btn-zoom-out">−</button>
+        <span class="zoom-label" id="zoom-label" title="Сбросить масштаб (Ctrl+0)">100%</span>
+        <button class="zoom-btn" id="btn-zoom-in">+</button>
+      </div>
+
+      <button class="exam-btn normal-only" id="btn-exam-open" title="Включить экзаменационный режим (Ctrl+Shift+E)">
+        <span>🔒</span>
+        <span>Exam Mode</span>
+      </button>
+
+      <button class="unlock-btn" id="btn-exam-unlock" title="Выйти из Exam Mode (Ctrl+Shift+E)">
+        <span>🔓</span>
+        <span>Выйти (Ctrl+Shift+E)</span>
+      </button>
+
+      <div class="win-controls normal-only">
+        <button class="win-btn" id="btn-min" title="Свернуть">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="win-btn" id="btn-max" title="Развернуть">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+        </button>
+        <button class="win-btn close" id="btn-close" title="Закрыть">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="loading-line" id="loading-line"></div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="stage">
+    <!-- Setup Exam Mode Modal -->
+    <section class="card" id="modal-exam-setup">
+      <div class="card-header">
+        <div class="card-icon">🔒</div>
+        <div>
+          <h2>Включить Exam Mode</h2>
+        </div>
+      </div>
+      <p class="subtitle">
+        Экзаменационный режим превращает Averna в защищённую станцию для сдачи Mock IELTS — как в официальном центре.
+      </p>
+      <ul class="rules-list">
+        <li>Полный экран (Kiosk) без панели задач и лишних вкладок</li>
+        <li>Блокировка внешних сайтов, всплывающих окон и DevTools</li>
+        <li>Защита от случайного F5 / закрытия теста</li>
+        <li>Работают 4-цветный маркер, зум и микрофон для Speaking</li>
+      </ul>
+
+      <div class="field">
+        <label for="setup-pin">PIN-код преподавателя (необязательно)</label>
+        <input id="setup-pin" type="password" inputmode="numeric" maxlength="8" placeholder="Например: 2026" />
+        <div class="hint">Если оставить пустым — выход из Exam Mode в один клик (Ctrl+Shift+E).</div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="setup-strict" checked />
+        <span>Блокировать закрытие окна (Alt+F4) до разблокировки</span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="setup-open-mock" />
+        <span>Сразу открыть раздел Mock Exams</span>
+      </label>
+
+      <div class="actions">
+        <button class="btn" id="btn-setup-cancel">Отмена</button>
+        <button class="btn gold" id="btn-setup-start">🔒 Запустить Exam Mode</button>
+      </div>
+    </section>
+
+    <!-- Unlock Exam Mode Modal -->
+    <section class="card" id="modal-exam-unlock">
+      <div class="card-header">
+        <div class="card-icon">🔓</div>
+        <div>
+          <h2>Выход из Exam Mode</h2>
+        </div>
+      </div>
+      <p class="subtitle">
+        Введите PIN-код преподавателя, чтобы завершить экзаменационный режим и вернуть обычное окно.
+      </p>
+      <div class="error-msg" id="unlock-error"></div>
+      <div class="field">
+        <label for="unlock-pin">PIN-код</label>
+        <input id="unlock-pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-unlock-cancel">Вернуться к экзамену</button>
+        <button class="btn primary" id="btn-unlock-confirm">Разблокировать</button>
+      </div>
+    </section>
+
+    <!-- Offline Overlay -->
+    <section class="card" id="modal-offline">
+      <div class="card-header">
+        <div class="card-icon emerald">📡</div>
+        <div>
+          <h2>Нет соединения с averna.uz</h2>
+        </div>
+      </div>
+      <p class="subtitle" id="offline-desc">
+        Проверьте подключение к интернету и нажмите «Повторить». Ваш прогресс и авторизация сохранены.
+      </p>
+      <div class="actions">
+        <button class="btn primary" id="btn-offline-retry">↻ Повторить подключение</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const api = window.avernaDesktop;
+
+    const btnBack = document.getElementById('btn-back');
+    const btnForward = document.getElementById('btn-forward');
+    const btnReload = document.getElementById('btn-reload');
+    const btnHome = document.getElementById('btn-home');
+    const btnZoomOut = document.getElementById('btn-zoom-out');
+    const btnZoomIn = document.getElementById('btn-zoom-in');
+    const zoomLabel = document.getElementById('zoom-label');
+    const btnExamOpen = document.getElementById('btn-exam-open');
+    const btnExamUnlock = document.getElementById('btn-exam-unlock');
+    const btnMin = document.getElementById('btn-min');
+    const btnMax = document.getElementById('btn-max');
+    const btnClose = document.getElementById('btn-close');
+
+    const titleText = document.getElementById('page-title-text');
+    const loadingLine = document.getElementById('loading-line');
+    const examTimerEl = document.getElementById('exam-timer');
+    const toastEl = document.getElementById('toast');
+
+    const modalSetup = document.getElementById('modal-exam-setup');
+    const modalUnlock = document.getElementById('modal-exam-unlock');
+    const modalOffline = document.getElementById('modal-offline');
+
+    const setupPinInput = document.getElementById('setup-pin');
+    const setupStrictInput = document.getElementById('setup-strict');
+    const setupOpenMockInput = document.getElementById('setup-open-mock');
+    const unlockPinInput = document.getElementById('unlock-pin');
+    const unlockErrorEl = document.getElementById('unlock-error');
+    const offlineDescEl = document.getElementById('offline-desc');
+
+    let examMode = false;
+    let examHasPin = false;
+    let examStartedAt = null;
+    let toastTimer = null;
+
+    function hideAllModals() {
+      modalSetup.classList.remove('visible');
+      modalUnlock.classList.remove('visible');
+      modalOffline.classList.remove('visible');
+      unlockErrorEl.classList.remove('visible');
+    }
+
+    function openModal(modalEl) {
+      hideAllModals();
+      api.setOverlay(true);
+      modalEl.classList.add('visible');
+    }
+
+    function closeModals() {
+      hideAllModals();
+      api.setOverlay(false);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 2200);
+    }
+
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    setInterval(() => {
+      if (examMode && examStartedAt) {
+        examTimerEl.textContent = formatElapsed(Date.now() - examStartedAt);
+      }
+    }, 1000);
+
+    // Button listeners
+    btnBack.addEventListener('click', () => api.back());
+    btnForward.addEventListener('click', () => api.forward());
+    btnReload.addEventListener('click', () => api.reload());
+    btnHome.addEventListener('click', () => api.home());
+    btnZoomOut.addEventListener('click', () => api.zoomOut());
+    btnZoomIn.addEventListener('click', () => api.zoomIn());
+    zoomLabel.addEventListener('click', () => api.zoomReset());
+    btnMin.addEventListener('click', () => api.minimize());
+    btnMax.addEventListener('click', () => api.toggleMaximize());
+    btnClose.addEventListener('click', () => api.close());
+
+    btnExamOpen.addEventListener('click', () => {
+      setupPinInput.value = '';
+      openModal(modalSetup);
+      setTimeout(() => setupPinInput.focus(), 50);
+    });
+
+    btnExamUnlock.addEventListener('click', async () => {
+      if (!examHasPin) {
+        await api.exitExamMode('');
+      } else {
+        unlockPinInput.value = '';
+        openModal(modalUnlock);
+        setTimeout(() => unlockPinInput.focus(), 50);
+      }
+    });
+
+    document.getElementById('btn-setup-cancel').addEventListener('click', closeModals);
+    document.getElementById('btn-setup-start').addEventListener('click', async () => {
+      await api.enterExamMode({
+        pin: setupPinInput.value,
+        strictClose: setupStrictInput.checked,
+        openMockExams: setupOpenMockInput.checked,
+      });
+      hideAllModals();
+    });
+
+    setupPinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn-setup-start').click();
+      if (e.key === 'Escape') closeModals();
+    });
+
+    document.getElementById('btn-unlock-cancel').addEventListener('click', closeModals);
+    document.getElementById('btn-unlock-confirm').addEventListener('click', async () => {
+      const res = await api.exitExamMode(unlockPinInput.value);
+      if (res && res.ok) {
+        hideAllModals();
+      } else {
+        unlockErrorEl.textContent = (res && res.error) || 'Неверный PIN-код';
+        unlockErrorEl.classList.add('visible');
+        unlockPinInput.select();
+      }
+    });
+
+    unlockPinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn-unlock-confirm').click();
+      if (e.key === 'Escape') closeModals();
+    });
+
+    document.getElementById('btn-offline-retry').addEventListener('click', () => {
+      hideAllModals();
+      api.retry();
+    });
+
+    // Main process event hooks
+    function applyPlatformUi(isMac) {
+      document.body.classList.toggle('is-mac', Boolean(isMac));
+      const shortcutText = isMac ? '⌘⇧E' : 'Ctrl+Shift+E';
+      btnExamOpen.title = `Включить экзаменационный режим (${shortcutText})`;
+      btnExamUnlock.title = `Выйти из Exam Mode (${shortcutText})`;
+      btnExamUnlock.innerHTML = `<span>🔓</span><span>Выйти (${shortcutText})</span>`;
+    }
+
+    api.getState().then((s) => {
+      if (s && typeof s.isMac === 'boolean') applyPlatformUi(s.isMac);
+    });
+
+    api.onNavState((state) => {
+      if (typeof state.isMac === 'boolean') applyPlatformUi(state.isMac);
+      examMode = Boolean(state.examMode);
+      examHasPin = Boolean(state.examHasPin);
+      examStartedAt = state.examStartedAt || null;
+
+      document.body.classList.toggle('exam-active', examMode);
+      btnBack.disabled = !state.canGoBack;
+      btnForward.disabled = !state.canGoForward;
+      zoomLabel.textContent = `${state.zoomPercent || 100}%`;
+      if (state.title) {
+        titleText.textContent = state.title;
+      }
+    });
+
+    api.onLoading((isLoading) => {
+      loadingLine.classList.toggle('active', Boolean(isLoading));
+    });
+
+    api.onOffline((data) => {
+      if (data && data.offline) {
+        offlineDescEl.textContent = `Не удалось загрузить averna.uz (${data.errorDescription || 'ошибка сети'}). Проверьте интернет и попробуйте снова.`;
+        openModal(modalOffline);
+      } else {
+        if (modalOffline.classList.contains('visible')) {
+          closeModals();
+        }
+      }
+    });
+
+    api.onToast((msg) => showToast(msg));
+
+    api.onOpenExamSetup(() => {
+      setupPinInput.value = '';
+      openModal(modalSetup);
+      setTimeout(() => setupPinInput.focus(), 50);
+    });
+
+    api.onOpenExamUnlock(() => {
+      unlockPinInput.value = '';
+      openModal(modalUnlock);
+      setTimeout(() => unlockPinInput.focus(), 50);
+    });
+  </script>
+</body>
+</html>
