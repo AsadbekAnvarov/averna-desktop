@@ -66,15 +66,17 @@
         "NSMicrophoneUsageDescription": "Averna uses your microphone for IELTS Speaking practice, Voice Journal, and AI Speaking Examiner."
       },
       "target": [
-        {
-          "target": "dmg",
-          "arch": ["arm64", "x64"]
-        }
+        "dmg"
       ],
       "artifactName": "Averna-Mac-${arch}-${version}.${ext}"
     },
     "dmg": {
-      "title": "Averna"
+      "title": "Averna ${arch}",
+      "backgroundColor": "#060d14",
+      "window": {
+        "width": 540,
+        "height": 380
+      }
     }
   }
 }
