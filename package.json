@@ -6,11 +6,11 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win",
-    "build:win": "electron-builder --win",
-    "build:mac": "electron-builder --mac",
-    "build:portable": "electron-builder --win portable",
-    "build:installer": "electron-builder --win nsis"
+    "build": "electron-builder --win --publish never",
+    "build:win": "electron-builder --win --publish never",
+    "build:mac": "electron-builder --mac --publish never",
+    "build:portable": "electron-builder --win portable --publish never",
+    "build:installer": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^35.1.5",
@@ -19,6 +19,7 @@
   "build": {
     "appId": "uz.averna.desktop",
     "productName": "Averna",
+    "publish": null,
     "copyright": "Copyright © 2026 Averna Learning Centre",
     "directories": {
       "output": "dist",
@@ -73,19 +74,7 @@
       "artifactName": "Averna-Mac-${arch}-${version}.${ext}"
     },
     "dmg": {
-      "title": "Averna",
-      "contents": [
-        {
-          "x": 140,
-          "y": 170
-        },
-        {
-          "x": 400,
-          "y": 170,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ]
+      "title": "Averna"
     }
   }
 }
