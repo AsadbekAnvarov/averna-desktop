@@ -896,6 +896,7 @@
       opacity: 1;
     }
   </style>
+  <link rel="stylesheet" href="./study-motion.css" />
 </head>
 <body>
   <header class="titlebar">
@@ -940,7 +941,7 @@
     </div>
 
     <div class="group">
-      <button class="tools-btn normal-only" id="btn-study-drawer" title="Панель учёбы: разделы, Pomodoro, звуки и заметки (Ctrl+Shift+N)">
+      <button class="tools-btn normal-only" id="btn-study-drawer" aria-controls="study-drawer" aria-expanded="false" title="Панель учёбы: разделы, Pomodoro, звуки и заметки (Ctrl+Shift+N)">
         <span id="tools-btn-icon">✨</span>
         <span id="tools-btn-label">Панель</span>
       </button>
@@ -980,9 +981,12 @@
   <div class="toast" id="toast"></div>
 
   <!-- Right Side-by-Side Study Panel Drawer -->
-  <aside class="study-drawer" id="study-drawer">
+  <aside class="study-drawer" id="study-drawer" aria-labelledby="study-drawer-label">
     <div class="drawer-header">
-      <div class="drawer-title">✨ Панель ученика</div>
+      <div class="drawer-title-block">
+        <span class="drawer-eyebrow" aria-hidden="true">AVERNA STUDIO</span>
+        <h2 class="drawer-title" id="study-drawer-label">Панель ученика</h2>
+      </div>
       <button class="icon-btn" id="btn-drawer-close" title="Свернуть панель">✕</button>
     </div>
 
@@ -1036,7 +1040,7 @@
     <div class="panel-box">
       <div class="panel-label">
         <span>📝 Заметки и словарь</span>
-        <span id="notes-status">Сохранено</span>
+        <span id="notes-status" role="status" data-state="saved">Сохранено</span>
       </div>
       <textarea
         class="notes-area"
@@ -1446,10 +1450,12 @@
 
     notesArea.addEventListener('input', () => {
       updateNotesCount();
-      notesStatusEl.textContent = 'Сохранение...';
+      notesStatusEl.dataset.state = 'saving';
+      if (notesStatusEl.textContent !== 'Сохранение...') notesStatusEl.textContent = 'Сохранение...';
       clearTimeout(notesSaveTimer);
       notesSaveTimer = setTimeout(async () => {
         await api.saveNotes(notesArea.value);
+        notesStatusEl.dataset.state = 'saved';
         notesStatusEl.textContent = 'Сохранено';
       }, 400);
     });
@@ -1470,6 +1476,7 @@
       notesArea.value = '';
       updateNotesCount();
       await api.saveNotes('');
+      notesStatusEl.dataset.state = 'saved';
       notesStatusEl.textContent = 'Очищено';
     });
 
@@ -1706,6 +1713,7 @@
       document.body.classList.toggle('exam-active', examMode);
       document.body.classList.toggle('drawer-open', drawerOpen);
       btnStudyDrawer.classList.toggle('active', drawerOpen);
+      btnStudyDrawer.setAttribute('aria-expanded', String(drawerOpen));
 
       btnBack.disabled = !state.canGoBack;
       btnForward.disabled = !state.canGoForward;

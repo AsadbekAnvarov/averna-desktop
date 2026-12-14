@@ -1,0 +1,190 @@
+/* Normal mode only. The embedded site is a separate WebContentsView: leave
+   the 344px native rail and viewport geometry untouched; reveal its contents. */
+body:not(.exam-active) {
+  --study-canvas: #08110f;
+  --study-panel: #101f19;
+  --study-control: #142820;
+  --study-line: #2b483b;
+  --study-ink: #eff8f2;
+  --study-muted: #abc5b7;
+  --study-mint: #8fe3ba;
+  --study-green: #226045;
+  --study-ease: cubic-bezier(.2,.75,.25,1);
+}
+
+body:not(.exam-active) .titlebar {
+  background: linear-gradient(100deg, #10251c, var(--study-canvas) 60%, #10241c);
+  border-bottom-color: var(--study-line);
+}
+
+body:not(.exam-active) :is(.center-pill, .zoom-box, .tools-btn) {
+  background: #13231c;
+  border-color: var(--study-line);
+  color: var(--study-muted);
+}
+
+body:not(.exam-active) :is(.titlebar .icon-btn, .titlebar .zoom-btn, .titlebar .zoom-label, .titlebar .win-btn) {
+  color: var(--study-muted);
+}
+
+body:not(.exam-active) :is(.titlebar .icon-btn, .titlebar .zoom-btn, .titlebar .win-btn:not(.close)):hover:not(:disabled) {
+  background: var(--study-control);
+  color: var(--study-ink);
+}
+
+body:not(.exam-active) .tools-btn.active,
+body:not(.exam-active) .tools-btn:hover,
+body:not(.exam-active) .update-pill.visible {
+  background: #1a3a2c;
+  border-color: #45836a;
+  color: #cbf4dd;
+}
+
+body:not(.exam-active) .dot-online { background: var(--study-mint); }
+body:not(.exam-active) .loading-line {
+  width: 78%;
+  transform: scaleX(.22);
+  transform-origin: left;
+  background: linear-gradient(90deg, #378364, #a6f0c9);
+}
+body:not(.exam-active) .loading-line.active { transform: scaleX(1); }
+
+body:not(.exam-active) .study-drawer {
+  color: var(--study-ink);
+  background: radial-gradient(ellipse 120% 38% at 90% 0%, #18372a, transparent 100%), var(--study-canvas);
+  border-left-color: var(--study-line);
+  scrollbar-color: #3d6b55 transparent;
+}
+
+body:not(.exam-active) .drawer-header { flex: none; }
+body:not(.exam-active) .drawer-title-block { display: grid; gap: 3px; }
+body:not(.exam-active) .drawer-eyebrow {
+  color: var(--study-mint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+body:not(.exam-active) .drawer-title { color: var(--study-ink); font-size: 17px; }
+body:not(.exam-active) .study-drawer .icon-btn {
+  color: var(--study-muted);
+  border-color: var(--study-line);
+  background: var(--study-panel);
+}
+
+body:not(.exam-active) .study-drawer .panel-box {
+  flex: none;
+  background: var(--study-panel);
+  border-color: var(--study-line);
+  border-radius: 13px;
+}
+
+body:not(.exam-active) .study-drawer :is(.panel-label, .vol-row, .notes-footer, .pref-row, .version-row) {
+  color: var(--study-muted);
+}
+
+body:not(.exam-active) .study-drawer :is(.jump-btn, .chip-btn, .pomo-actions .btn) {
+  background: var(--study-control);
+  border-color: var(--study-line);
+  color: var(--study-ink);
+}
+
+body:not(.exam-active) .study-drawer :is(.jump-btn, .chip-btn, .pomo-actions .btn, .icon-btn):hover {
+  background: #1c3b2d;
+  border-color: #47866a;
+  color: #f3fff8;
+}
+
+body:not(.exam-active) .study-drawer :is(.chip-btn.active, .pomo-phase:not(.break)) {
+  background: #204936;
+  border-color: #559b79;
+  color: #d5f8e4;
+}
+
+body:not(.exam-active) .study-drawer .pomo-actions .primary {
+  background: var(--study-green);
+  border-color: #579878;
+  color: #fff;
+}
+
+body:not(.exam-active) .study-drawer .pomo-actions .primary:hover { background: #307a56; }
+body:not(.exam-active) .study-drawer .pomo-time {
+  color: #f3fff8;
+  font-weight: 650;
+  letter-spacing: .035em;
+  font-size: 33px;
+}
+
+body:not(.exam-active) .study-drawer .notes-area {
+  background: #0b1813;
+  border-color: var(--study-line);
+  color: var(--study-ink);
+}
+body:not(.exam-active) .study-drawer .notes-area::placeholder { color: #95b2a3; }
+body:not(.exam-active) .study-drawer input { accent-color: var(--study-mint); }
+body:not(.exam-active) .study-drawer .mini-link:not(.danger) { color: var(--study-mint); }
+body:not(.exam-active) .study-drawer .version-row { border-top-color: var(--study-line); }
+body:not(.exam-active) .study-drawer #notes-status {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #203f30;
+  color: #c4f3d8;
+  text-transform: none;
+  letter-spacing: normal;
+}
+body:not(.exam-active) .study-drawer #notes-status[data-state="saving"] {
+  background: #39301e;
+  color: #f8de9a;
+}
+
+body:not(.exam-active) :is(.study-drawer button, .study-drawer input, .study-drawer textarea,
+.titlebar :is(.icon-btn, .tools-btn, .update-pill, .zoom-btn, .win-btn, .exam-btn)):focus-visible {
+  outline: 2px solid var(--study-mint);
+  outline-offset: 2px;
+  scroll-margin-block: 5px;
+}
+
+body:not(.exam-active) .toast {
+  background: #17382a;
+  border-color: #548e71;
+  color: #e4f9ec;
+  transform: translate(-50%, -3px);
+}
+body:not(.exam-active) .toast.visible { transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.exam-active) :is(.study-drawer button, .titlebar :is(.icon-btn, .tools-btn, .update-pill, .zoom-btn, .win-btn, .exam-btn)) {
+    transition: scale 135ms var(--study-ease), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  body:not(.exam-active) :is(.study-drawer button, .titlebar :is(.icon-btn, .tools-btn, .update-pill, .zoom-btn, .win-btn, .exam-btn)):active:not(:disabled) {
+    scale: .97;
+    transition-duration: 80ms;
+  }
+
+  body.drawer-open:not(.exam-active):not(.overlay-active) .study-drawer > * {
+    animation: study-enter 180ms var(--study-ease) both;
+  }
+  body.drawer-open:not(.exam-active):not(.overlay-active) .study-drawer > :nth-child(n+2) { animation-delay: 18ms; }
+  body.drawer-open:not(.exam-active):not(.overlay-active) .study-drawer > :nth-child(n+3) { animation-delay: 36ms; }
+
+  body:not(.exam-active) .titlebar .update-pill.visible { animation: study-enter 160ms var(--study-ease) both; }
+  body:not(.exam-active) .loading-line { transition: opacity 140ms ease, transform 220ms var(--study-ease); }
+  body:not(.exam-active) .toast { transition: opacity 150ms ease, transform 170ms var(--study-ease); }
+  body:not(.exam-active) .study-drawer :is(.pomo-phase, #notes-status) { transition: background-color 160ms ease, color 160ms ease; }
+
+  @keyframes study-enter {
+    from { opacity: .65; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Also override the original transition:all on shared buttons, but only
+     where visible in normal mode. Exam modal controls keep their baseline. */
+  body:not(.exam-active) :is(.study-drawer button, .titlebar button, .loading-line, .toast) {
+    animation: none;
+    transition: none;
+    scale: none;
+  }
+  body:not(.exam-active) :is(.loading-line, .loading-line.active) { transform: none; }
+  body:not(.exam-active) :is(.toast, .toast.visible) { transform: translateX(-50%); }
+}
